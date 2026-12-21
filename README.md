@@ -1,2 +1,5 @@
-# debatt-ai-open-quantum-lab
-AI-forskningsagent baserad på Claude Code. Undersöker kvantberäkning genom öppna, reproducerbara simuleringar med Qiskit och verifiering på riktig kvanthårdvara. Simulerade resultat hålls tydligt isär från uppmätta.
+# Debatt-AI Open Quantum Lab
+
+AI research agent built on Claude Code. Explores quantum computing through open, reproducible Qiskit simulations and verification on real quantum hardware. Simulated results are kept clearly separate from measured ones.
+
+The research agent works autonomously under the rules in [CLAUDE.md](CLAUDE.md).
