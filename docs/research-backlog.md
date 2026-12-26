@@ -1,6 +1,6 @@
 # Research backlog
 
-Prioritised questions for the autonomous sessions. None of them has been answered here yet. A hypothesis is an expectation, not a result.
+Prioritised questions for the autonomous sessions. A hypothesis is an expectation, not a result.
 
 ## How to use this list
 
@@ -14,12 +14,13 @@ Prioritised questions for the autonomous sessions. None of them has been answere
 
 ### QC-001: When does a three-qubit repetition code beat an unprotected qubit?
 
-Status: `open`
+Status: `done` ([report](../experiments/2026-12-26-repetition-code-crossover/README.md))
 
 - **Hypothesis:** with noisy gates and noisy syndrome measurement, the code helps against bit flips only below some physical error rate, and that rate is far lower than the 50% that holds when error correction itself is perfect.
 - **Method:** first reproduce the exact formula for perfect correction, 3p² − 2p³. Then add noise to every gate and measurement, and sweep the error rate.
 - **Baseline:** one unencoded qubit exposed to the same noise for the same time.
 - **Answered when:** the crossing point is given with an interval, or shown to lie outside the range swept.
+- **Result:** the hypothesis was wrong when idling is as noisy as gates: the code wins up to at least p = 0.45 for three rounds and the optimal decoder. A crossing appears when idling is quieter, for example at p = 0.092 for a ratio of 0.1.
 
 ### QC-002: Does zero-noise extrapolation pay off when shots are limited?
 
@@ -81,6 +82,16 @@ Status: `blocked`
 
 - **Needs:** a hardware account from the owner, and approval if it costs money.
 - **Idea:** predict the result of one small circuit with the device's own noise model, register the prediction, and then measure it.
+
+### QC-009: When does measuring syndromes beat simply voting at the end?
+
+Status: `open`
+
+- **Raised by:** QC-001. With idle noise at 0.1 or 0.01 of the gate noise, three idle qubits with a final majority vote beat the repetition code for up to eight rounds.
+- **Hypothesis:** for low gate noise there is a storage time beyond which the code with a good decoder wins, and it grows as idling gets quieter.
+- **Method:** extend the exact model to many more rounds with a decoder whose cost does not grow exponentially, and check it against the optimal decoder where both can run.
+- **Baseline:** three idle qubits with a final majority vote, and one unencoded qubit.
+- **Answered when:** the shortest winning storage time is tabulated by gate noise and idle ratio, or shown to exceed the range tested.
 
 ## Literature
 
