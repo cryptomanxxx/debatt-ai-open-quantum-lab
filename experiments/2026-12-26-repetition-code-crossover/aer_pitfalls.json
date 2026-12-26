@@ -1,0 +1,52 @@
+{
+ "shot_branching": [
+  {
+   "method": "density_matrix",
+   "shot_branching": true,
+   "shots": 200000,
+   "seed": 1,
+   "sampled": 0.13687,
+   "exact": 0.18745657652819625,
+   "z": -57.966443685197014,
+   "chi_squared": 454878.0672691973,
+   "cells": 511
+  },
+  {
+   "method": "density_matrix",
+   "shot_branching": true,
+   "shots": 200000,
+   "seed": 1,
+   "sampled": 0.667205,
+   "exact": 0.18745657652819625,
+   "z": 549.736943687815,
+   "chi_squared": 7411297.109453285,
+   "cells": 511
+  },
+  {
+   "method": "density_matrix",
+   "shot_branching": false,
+   "shots": 40000,
+   "seed": 1,
+   "sampled": 0.188075,
+   "exact": 0.18745657652819625,
+   "z": 0.31691466019906644,
+   "chi_squared": 393.60867433171677,
+   "cells": 420
+  },
+  {
+   "method": "stabilizer",
+   "shot_branching": false,
+   "shots": 40000,
+   "seed": 1,
+   "sampled": 0.1889,
+   "exact": 0.18745657652819625,
+   "z": 0.7396906487973778,
+   "chi_squared": 378.10716441277253,
+   "cells": 420
+  }
+ ],
+ "adjacent_seeds": {
+  "compared": 1999,
+  "shot k+1 of seed 1 equals shot k of seed 2": 1999
+ }
+}

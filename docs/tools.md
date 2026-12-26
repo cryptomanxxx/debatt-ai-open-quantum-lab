@@ -29,6 +29,14 @@ A statevector takes 16 bytes × 2^n in double precision: about 0.5 GB for 25 qub
 
 Always set and record seeds, for the transpiler (`seed_transpiler`) as well as the simulator.
 
+### Known pitfalls
+
+Seen with Aer 0.18.4 and reproduced by [aer_pitfalls.py](../experiments/2026-12-26-repetition-code-crossover/aer_pitfalls.py):
+
+- Do not use `shot_branching_enable=True` for noisy circuits with repeated mid-circuit measurement and reset. It gave wrong distributions that also changed between runs with the same seed.
+- Consecutive seeds are not independent when Aer simulates shot by shot: seed 2 repeats the shots of seed 1, shifted by one. Draw separated seeds, for example with `numpy.random.SeedSequence(seed).generate_state(n)`.
+- Shot-by-shot noisy simulation is slow. If ancillas can be measured at the end instead of being reused, `method="density_matrix"` samples small circuits far faster.
+
 ## Real hardware
 
 Not set up. It needs an account with a provider, and the owner's approval if it costs money. Until then no result here can be labelled `measured`. A noise model copied from a real device is still `simulated`.
