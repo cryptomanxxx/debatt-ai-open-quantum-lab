@@ -1,0 +1,36 @@
+# Tools and data
+
+## Setup
+
+Use Python 3.13, as CI does, in a virtual environment outside the repository:
+
+```bash
+uv venv --python 3.13 ~/.venvs/quantum
+uv pip install --python ~/.venvs/quantum/bin/python -r requirements.txt
+~/.venvs/quantum/bin/python -m pytest -q
+```
+
+`tests/test_toolchain.py` checks the simulators against results known from theory. If it fails, fix the toolchain before running an experiment.
+
+## What to use
+
+| Need | Tool | Evidence label |
+| --- | --- | --- |
+| Exact amplitudes, small circuits | `qiskit.quantum_info.Statevector` | `simulated`, ideal |
+| Sampled results | `AerSimulator(seed_simulator=...)` | `simulated`, ideal |
+| Effect of noise | `AerSimulator(noise_model=..., seed_simulator=...)` | `simulated`, noisy; state the model and its parameters |
+| Many qubits, few non-Clifford gates | `AerSimulator(method="stabilizer")` or `"extended_stabilizer"` | `simulated`; state the method |
+| Many qubits, low entanglement | `AerSimulator(method="matrix_product_state")` | `simulated`; state the truncation settings |
+| Classical baseline | NumPy or SciPy | state the algorithm |
+
+A statevector takes 16 bytes × 2^n in double precision: about 0.5 GB for 25 qubits and 17 GB for 30. Check the machine's free memory first.
+
+Always set and record seeds, for the transpiler (`seed_transpiler`) as well as the simulator.
+
+## Real hardware
+
+Not set up. It needs an account with a provider, and the owner's approval if it costs money. Until then no result here can be labelled `measured`. A noise model copied from a real device is still `simulated`.
+
+## Adding a package
+
+Pin it in `requirements.txt` in the same pull request as the experiment that needs it.
