@@ -24,6 +24,7 @@ uv pip install --python ~/.venvs/quantum/bin/python -r requirements.txt
 | Many qubits, few non-Clifford gates | `AerSimulator(method="stabilizer")` or `"extended_stabilizer"` | `simulated`; state the method |
 | Many qubits, low entanglement | `AerSimulator(method="matrix_product_state")` | `simulated`; state the truncation settings |
 | Classical baseline | NumPy or SciPy | state the algorithm |
+| Figures | Matplotlib | label simulated data in the figure itself |
 
 A statevector takes 16 bytes × 2^n in double precision: about 0.5 GB for 25 qubits and 17 GB for 30. Check the machine's free memory first.
 

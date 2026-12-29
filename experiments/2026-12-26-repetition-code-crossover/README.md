@@ -59,6 +59,8 @@ OMP_NUM_THREADS=1 python run.py            # writes results.json
 OMP_NUM_THREADS=1 python aer_pitfalls.py   # writes aer_pitfalls.json
 ```
 
+`python figure.py` draws the [cover image](../../research/article-images/qc-001-results.png) for an article with Matplotlib 3.11.2, from the exact model. It was added on 2026-12-29 and changes no result.
+
 ## Results
 
 Everything here is `simulated`: exact values come from the noisy Markov model, samples from Aer with the bit-flip noise model above. Nothing was measured on hardware.

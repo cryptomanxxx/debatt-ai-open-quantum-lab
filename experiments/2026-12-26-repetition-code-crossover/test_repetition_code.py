@@ -97,3 +97,16 @@ def test_committed_crossings_are_zeros_of_the_difference():
         for name, reference in (("versus_bare", model.bare_flip), ("versus_vote", model.vote_failure)):
             for p in row[name]["crossings"]:
                 assert code(p, *args) == pytest.approx(reference(p, *args), abs=1e-10)
+
+
+def test_figure_agrees_with_the_committed_results(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    figure = load("figure")
+    results = json.loads((HERE / "results.json").read_text())
+    for row in results["primary"]:
+        for name, key in (("bare", "exact_bare"), ("vote", "exact_vote"), ("code", "exact_optimal")):
+            assert figure.failure(name, row["p"], 1) == pytest.approx(row[key], rel=1e-9)
+    exact = next(r["exact"] for r in results["exploratory_intervals"] if r["eta"] == 0.1)
+    assert figure.crossing(0.1) == pytest.approx(exact, abs=1e-9)
+    texts = [text.get_text() for text in figure.draw().axes[1].texts]
+    assert any("9,2 %" in text for text in texts)
