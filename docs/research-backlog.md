@@ -24,12 +24,13 @@ Status: `done` ([report](../experiments/2026-12-26-repetition-code-crossover/REA
 
 ### QC-002: Does zero-noise extrapolation pay off when shots are limited?
 
-Status: `open`
+Status: `done` ([report](../experiments/2026-12-30-zne-shot-budget/README.md))
 
 - **Hypothesis:** it loses to the plain estimate with few shots, because it amplifies statistical noise, and wins with many, because it removes bias.
 - **Method:** up to 10 qubits with depolarising noise. Compute exact noisy expectation values with the density-matrix method, then sample many repetitions at each shot budget.
 - **Baseline:** the unmitigated estimate, given all the shots.
 - **Answered when:** the root-mean-square error of both is known for each budget and noise level, with the budget where they cross.
+- **Result:** supported for a small Ising circuit with depolarising noise. For 10 qubits and a two-qubit error rate of 0.001, linear extrapolation wins above about 10,900 shots. For weak noise the crossing is close to 4σ²/b², with b the plain bias and σ² the single-shot variance.
 
 ### QC-003: How fast do gradients vanish for local and global cost functions?
 
@@ -92,6 +93,16 @@ Status: `open`
 - **Method:** extend the exact model to many more rounds with a decoder whose cost does not grow exponentially, and check it against the optimal decoder where both can run.
 - **Baseline:** three idle qubits with a final majority vote, and one unencoded qubit.
 - **Answered when:** the shortest winning storage time is tabulated by gate noise and idle ratio, or shown to exceed the range tested.
+
+### QC-010: Can the measured data tell when zero-noise extrapolation is worth it?
+
+Status: `open`
+
+- **Raised by:** QC-002. The budget at which extrapolation starts to win depends on the bias, which is unknown in a real experiment.
+- **Hypothesis:** choosing between the plain and the linear estimate from the measured difference between noise scales avoids most of the loss at small budgets, but is worse than the better of the two near the crossing.
+- **Method:** reuse the circuits and exact distributions of QC-002, add the selection rule, and compare at equal gate count as well as equal shots.
+- **Baseline:** always plain and always linear.
+- **Answered when:** the root-mean-square error of all three is known across budgets, with the largest loss of the rule against the better fixed choice.
 
 ## Literature
 
