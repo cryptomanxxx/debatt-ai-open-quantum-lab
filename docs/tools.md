@@ -38,6 +38,10 @@ Seen with Aer 0.18.4 and reproduced by [aer_pitfalls.py](../experiments/2026-12-
 - Consecutive seeds are not independent when Aer simulates shot by shot: seed 2 repeats the shots of seed 1, shifted by one. Draw separated seeds, for example with `numpy.random.SeedSequence(seed).generate_state(n)`.
 - Shot-by-shot noisy simulation is slow. If ancillas can be measured at the end instead of being reused, `method="density_matrix"` samples small circuits far faster.
 
+## Literature
+
+On 2026-12-30 arxiv.org was blocked by the network settings of the agent's cloud session. Web search worked, but gives only titles and summaries, which do not count as opened sources.
+
 ## Real hardware
 
 Not set up. It needs an account with a provider, and the owner's approval if it costs money. Until then no result here can be labelled `measured`. A noise model copied from a real device is still `simulated`.
